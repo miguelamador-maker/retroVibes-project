@@ -1,0 +1,279 @@
+/* ===== VARIABLES NEON ===== */
+:root {
+  --clr-bg: #0a0a0a;
+  --clr-neon: #ff00ff;
+  --clr-cyan: #00ffff;
+  --clr-gold: #ffd700;
+  --clr-purple: #1a0033;
+  --clr-white: #ffffff;
+  --clr-dark: #1a1a1a;
+  --font-title: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  
+  /* Gradientes animados */
+  --gradient-neon: linear-gradient(45deg, #ff00ff, #00ffff, #ffd700, #ff00ff);
+  --gradient-dark: linear-gradient(135deg, #0a0a0a 0%, #1a0033 50%, #000 100%);
+}
+
+/* ===== RESET Y BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--gradient-dark);
+  color: var(--clr-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== TIPOGRAFÍA NEON ===== */
+.text-neon {
+  background: var(--gradient-neon);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s ease infinite;
+  font-family: var(--font-title);
+  text-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== BOTONES ULTRA-NEON ===== */
+.btn-neon {
+  position: relative;
+  background: transparent;
+  border: 2px solid var(--clr-neon);
+  color: var(--clr-neon);
+  padding: 12px 30px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--clr-neon);
+  transition: left 0.3s;
+  z-index: -1;
+}
+
+.btn-neon:hover {
+  color: #000;
+  box-shadow: 0 0 20px var(--clr-neon), 0 0 40px var(--clr-neon);
+}
+
+.btn-neon:hover::before {
+  left: 0;
+}
+
+/* ===== CARDS CON EFECTO HOLOGRÁFICO ===== */
+.vinilo-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.vinilo-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, var(--clr-neon), transparent);
+  transform: rotate(45deg);
+  transition: all 0.5s;
+  opacity: 0;
+}
+
+.vinilo-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(255, 0, 255, 0.3);
+}
+
+.vinilo-card:hover::before {
+  animation: shine 0.5s ease-in-out;
+}
+
+@keyframes shine {
+  0% { transform: rotate(45deg) translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: rotate(45deg) translateY(100%); opacity: 0; }
+}
+
+/* ===== IMÁGENES CON EFECTO VINILO ===== */
+.album-img-container {
+  width: 250px;
+  height: 250px;
+  margin: 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+  transition: all 0.3s;
+}
+
+.album-img-container::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  background: var(--clr-bg);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.album-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.vinilo-card:hover .album-img {
+  transform: rotate(360deg) scale(1.1);
+  filter: saturate(1.5) brightness(1.2);
+}
+
+/* ===== NAVBAR FLUORESCENTE ===== */
+.vibes-nav {
+  background: rgba(26, 0, 51, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--clr-neon);
+  box-shadow: 0 5px 20px rgba(255, 0, 255, 0.3);
+}
+
+.navbar-brand {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  background: var(--gradient-neon);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* ===== HERO CON GRID NEON ===== */
+.vibes-hero {
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(255, 0, 255, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(0, 255, 255, 0.3) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.vibes-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 0, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: grid-move 10s linear infinite;
+}
+
+@keyframes grid-move {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+/* ===== ANIMACIONES DE ENTRADA ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 1s ease-out;
+}
+
+/* ===== CARRITO MEJORADO ===== */
+.cart-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: all 0.3s;
+}
+
+.cart-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(10px);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .vibes-title {
+    font-size: 2.5rem;
+  }
+  
+  .album-img-container {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .btn-neon {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== SCROLLBAR PERSONALIZADA ===== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--clr-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-neon);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--clr-cyan);
+}

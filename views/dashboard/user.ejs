@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<section class="container py-5">
+  <h2 class="text-cyan">Mi Cuenta</h2>
+  <p><strong>Nombre:</strong> <%= user.first_name %> <%= user.last_name %></p>
+  <p><strong>Email:</strong> <%= user.email %></p>
+  <a href="/users/edit" class="btn btn-elegant">Editar Datos</a>
+</section>
+
+<%- include('../partials/footer') %>

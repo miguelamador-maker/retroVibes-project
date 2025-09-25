@@ -1,0 +1,24 @@
+<nav class="navbar navbar-expand-lg navbar-dark vibes-nav">
+  <div class="container">
+    <a class="navbar-brand vibes-brand" href="/">VIBES STORE 80s</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="/products">Catálogo</a></li>
+        <% if (typeof userId !== 'undefined') { %>
+          <li class="nav-item"><a class="nav-link" href="/dashboard">Mi Cuenta</a></li>
+          <li class="nav-item">
+            <form action="/logout" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-link nav-link">Cerrar Sesión</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

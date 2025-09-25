@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<section class="container py-5">
+  <h2 class="text-neon">Panel de Administrador</h2>
+  <p>Bienvenido, <%= user.first_name %>. Aquí puedes gestionar productos.</p>
+  <a href="/products/new" class="btn btn-elegant mb-3">➕ Agregar Nuevo Álbum</a>
+  <a href="/products/admin" class="btn btn-elegant mb-3">🗑️ Gestionar Álbumes</a>
+</section>
+
+<%- include('../partials/footer') %>

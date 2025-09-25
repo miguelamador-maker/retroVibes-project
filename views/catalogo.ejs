@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<section class="container py-5">
+  <h2 class="vibes-section-title text-center mb-5">Catálogo de Productos</h2>
+  <div class="row g-4">
+    <% products.forEach(p => { %>
+      <div class="col-md-6 col-lg-4">
+        <a href="/products/<%= p.id %>" class="text-decoration-none">
+          <div class="vinilo-card text-center">
+            <div class="album-img-container">
+              <img src="<%= p.image_url %>" alt="<%= p.title %>" class="album-img vinilo-img">
+            </div>
+            <div class="vinilo-info">
+              <h5 class="vinilo-titulo"><%= p.title %></h5>
+              <p class="vinilo-artista"><%= p.artist_name %></p>
+              <span class="vinilo-genero"><%= p.category_name %></span>
+              <div class="vinilo-precio">$<%= p.price.toLocaleString('es-CL') %></div>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
